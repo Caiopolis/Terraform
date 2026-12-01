@@ -4,8 +4,10 @@ Documentação dos Módulos https://registry.terraform.io/browse/modules
 Documentação CLI: https://developer.hashicorp.com/terraform/cli
 Documentação State: https://developer.hashicorp.com/terraform/language/state
 Documentação BackEnd: https://developer.hashicorp.com/terraform/language/backend
-
-
+Documentação Comando state: https://developer.hashicorp.com/terraform/cli/commands/state
+Documentação Comando show: https://developer.hashicorp.com/terraform/cli/commands/show
+Documentação Comando import: https://developer.hashicorp.com/terraform/cli/commands/import
+Documentação Comando Refresh: https://developer.hashicorp.com/terraform/cli/commands/refresh
 
 HCL:
     Blocos:
@@ -92,4 +94,33 @@ Terraform CLI:
 
             Terraform Output -raw nomeDoOutputDesejado retorna o output especifico. (Até mesmo sensiveis)
 
+        Terraform state:
+
+            Terraform state list, vai listar todos os recursos que estão no state.
+
+            Terraform state mv {referencia antiga} {referencia nova}, altera paramentros sem precisar fazer um destroy.
+
+            Terraform state pull > {nome desejado para o arquivo}, vai puxar o state configurado remotamente.
+
+            Terraform state push -force {nome arquivo}, vai enviar o state configurado localmente ou uma cópia de segurança (backup da versão antiga do state).
+
+            Terraform state replace-provider {nome do provider atual} {nome novo do provider}, altera o provider configurado na aplicação.
+
+            Terraform state rm {nome do recurso} remove o recurso do código, mas não no provider.
+
+        Terraform show:
+
+            Terraform show vai listar a sconfigurações do state.
+
+        Terraform providers:   
             
+            Terraform providers retorna os providers que existem naquela aplicação.
+
+
+        Terraform import: (tem varias formas, pesquisar com base no provider)
+
+            Terraform import {nome da referencia} {nome do recurso novo}, Se um colega atualziar o state o  importa faz com que um recurso atualize o seu state (necessario colocar o novo recurso no código, com isso não é necesario rodar o apply)
+
+        Terraform refresh:
+
+            Terraform refresh atualiza seu state se houver algum tipo de mudança, mas não atualiza o código.

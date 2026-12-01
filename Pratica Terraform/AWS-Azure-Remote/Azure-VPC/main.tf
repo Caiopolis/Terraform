@@ -15,7 +15,7 @@ terraform {
   backend "azurerm" {
     resource_group_name  = "rg-terraform-state"
     storage_account_name = "cmoreiraremotestate"
-    key                  = "azure-vpc/terraform"
+    key                  = "azure-vpc/terraform.tfstate"
     container_name       = "vhds"
 
   }
